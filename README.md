@@ -1,43 +1,42 @@
 # OpportunityHub
 
-Needs Node.js 20.19+ and MongoDB (local or a MongoDB Atlas cluster).
+OpportunityHub brings career and learning opportunities together in one place.
+Users can explore jobs, internships, scholarships, courses, and competitions,
+then save interesting listings and track their application progress.
 
-## Run
-Terminal 1:
+## Features
 
-    cd server
-    cp .env.example .env     # set JWT_SECRET, MONGO_URI, Adzuna keys
-    npm install
-    npm run dev
+- Search and filter opportunities by keyword, location, qualification, skills,
+  deadline, and company.
+- Browse by opportunity type.
+- Sort results by recommended order, newest posting date, or nearest deadline.
+- Save opportunities to a personal dashboard.
+- Track saved opportunities as Saved, Applied, Interview, Accepted, or Rejected.
+- Use a responsive interface on desktop and mobile.
 
-Terminal 2:
+## Opportunity types and sources
 
-    cd client
-    npm install
-    npm run dev
+- **Jobs and internships:** Adzuna, Arbeitnow, and Remotive
+- **Courses:** Coursera
+- **Competitions:** Codeforces
+- **Scholarships:** Opportunity Desk WordPress feed
 
-Open http://localhost:5173
+Listings depend on the availability and coverage of these external sources.
+The company filter searches listings returned by the sources; it is not a
+direct feed from Amazon, Google, or other individual companies.
 
-## Deployment
+## Search behavior
 
-See [DEPLOYMENT.md](./DEPLOYMENT.md) for deploying the API to Render and the
-website to Vercel.
+- Qualification and skills filters look for matching words in a listing's text.
+- Newest sorting uses posting dates when a source provides them; undated
+  listings appear after dated listings.
+- Deadlines within a week are highlighted. Competition deadlines use the
+  contest start date.
+- Search results are cached for six hours.
 
-## Data sources
-- Jobs and internships: Adzuna (needs free key), Arbeitnow, Remotive
-- Courses: Coursera catalog
-- Competitions: Codeforces (the deadline shown is the contest start)
-- Scholarships: Opportunity Desk WordPress feed (change with SCHOLARSHIP_API_URL)
+## Technology
 
-Qualification and skills filters match words in each listing's text, because
-these sources do not provide them as separate fields. Results are cached for 6 hours.
-Check each provider's terms before deploying publicly.
-
-## Search tips
-- Use the company filter to look for listings from Amazon, Google, Microsoft,
-  Apple, Meta, NVIDIA and other large tech companies.
-- Company listings depend on what the job sources currently provide; this app
-  does not have a separate direct feed from each company.
-- Sort by newest when a source includes a posting date. Listings without a
-  posting date appear after dated listings.
-- Deadlines within a week are highlighted on opportunity cards.
+- **Frontend:** React, Vite, and Tailwind CSS
+- **Backend:** Node.js and Express
+- **Database:** MongoDB with Mongoose
+- **Authentication:** JSON Web Tokens
