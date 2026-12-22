@@ -1,6 +1,6 @@
 # OpportunityHub
 
-Needs Node.js 18.18+ and MongoDB (local or a free MongoDB Atlas cluster).
+Needs Node.js 20.19+ and MongoDB (local or a MongoDB Atlas cluster).
 
 ## Run
 Terminal 1:
@@ -17,6 +17,11 @@ Terminal 2:
     npm run dev
 
 Open http://localhost:5173
+
+## Deployment
+
+See [DEPLOYMENT.md](./DEPLOYMENT.md) for deploying the API to Render and the
+website to Vercel.
 
 ## Data sources
 - Jobs and internships: Adzuna (needs free key), Arbeitnow, Remotive

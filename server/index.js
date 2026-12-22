@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import express from 'express';
+import cors from 'cors';
 import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
@@ -8,7 +9,7 @@ import { search } from './sources.js';
 import dns from 'node:dns';
 dns.setServers(['8.8.8.8', '1.1.1.1']);
 
-const { MONGO_URI, JWT_SECRET, PORT = 5000 } = process.env;
+const { MONGO_URI, JWT_SECRET, FRONTEND_URL, PORT = 5000 } = process.env;
 if (!MONGO_URI || !JWT_SECRET) throw new Error('Set MONGO_URI and JWT_SECRET in server/.env');
 
 const User = mongoose.model('User', new mongoose.Schema({
@@ -25,7 +26,20 @@ savedSchema.index({ user: 1, externalId: 1 }, { unique: true });
 const Saved = mongoose.model('Saved', savedSchema);
 
 const app = express();
+const allowedOrigins = (FRONTEND_URL || '').split(',').map(url => url.trim()).filter(Boolean);
+if (process.env.NODE_ENV !== 'production') {
+  allowedOrigins.push('http://localhost:5173', 'http://127.0.0.1:5173');
+}
+
+app.use(cors({
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+    callback(new Error('This website is not allowed to access the API.'));
+  },
+}));
 app.use(express.json());
+
+app.get('/api/health', (req, res) => res.json({ ok: true }));
 
 // Sends async errors to the error handler
 const wrap = fn => (req, res, next) => fn(req, res).catch(next);
@@ -92,4 +106,4 @@ app.use((err, req, res, next) => {
 });
 
 await mongoose.connect(MONGO_URI);
-app.listen(PORT, () => console.log(`API running on http://localhost:${PORT}`));
+app.listen(PORT, () => console.log(`API running on port ${PORT}`));
